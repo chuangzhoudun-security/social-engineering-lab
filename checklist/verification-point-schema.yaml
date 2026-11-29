@@ -1,0 +1,7 @@
+verification_point:
+  stage: independent-confirmation
+  channel: pre-agreed-independent
+  expected_signal: approval-mismatch
+  false_positive: scheduled-maintenance
+  retest: same-request-before-after
+  owner: process-owner

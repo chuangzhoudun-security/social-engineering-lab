@@ -1,0 +1,51 @@
+# 五段人因边界核实点清单（流程侧 / 防守侧）
+# 字段见 verification-point-schema.yaml；本清单额外增加 id 与 note 两个索引字段。
+# 只描述「观察什么、预期信号、误报条件、回验方式、归属」，不含任何测试动作做法。
+# 全部值为流程记录默认类别，不预置任何真实数据、响应数、中招率或演练结果。
+# 所有核实点以书面授权书为前提；涉及第三方人员或场所时，先核对授权范围再记录。
+
+verification_points:
+  - id: VP-01
+    stage: request-intake
+    channel: request-log
+    expected_signal: entry-outside-approved-scope
+    false_positive: scheduled-campaign
+    retest: same-request-before-after
+    owner: process-owner
+    note: "入口是否落在书面授权范围内；是否记录了来源与上下文，而非仅记录「有人响应」"
+
+  - id: VP-02
+    stage: identity-authorisation-check
+    channel: approval-chain-record
+    expected_signal: contact-from-request-itself
+    false_positive: pre-registered-vendor-window
+    retest: same-request-before-after
+    owner: process-owner
+    note: "核实动作是否使用了请求本身提供的联系方式；用请求里的渠道回拨等于没有核实"
+
+  - id: VP-03
+    stage: independent-confirmation
+    channel: pre-agreed-independent
+    expected_signal: approval-mismatch
+    false_positive: scheduled-maintenance
+    retest: same-request-before-after
+    owner: process-owner
+    note: "是否用事先约定的第二条通道与第二个联系人二次确认；确认人、结论与时间戳是否留痕"
+
+  - id: VP-04
+    stage: site-and-contact-record
+    channel: entry-and-escort-log
+    expected_signal: entry-without-independent-check
+    false_positive: approved-visitor-window
+    retest: same-request-before-after
+    owner: facilities-owner
+    note: "场所准入是否有独立身份核验；中止条件能否被触发并留下记录，而非只管门禁"
+
+  - id: VP-05
+    stage: debrief-and-retest
+    channel: debrief-record
+    expected_signal: response-count-only
+    false_positive: notification-broadcast
+    retest: same-request-before-after
+    owner: process-owner
+    note: "结束后是否做了复盘而非只统计响应数；是否用同类请求在修复前后各跑一次"
